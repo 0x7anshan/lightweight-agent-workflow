@@ -1,6 +1,6 @@
-# Lightweight Agent Workflow (v2)
+# Lightweight Agent Workflow
 
-一套融合 `pstack`、`mattpocock/skills` 与跨 Agent 委派实践的极简工程工作流。设计核心：**约束结果、权限和证据，逐步放开实现过程**；零长期文档漂移、最小上下文占用、支持跨会话与多子代理协同（适配 Codex、Pi、T3 Code、Cursor、Claude Code）。
+融合 `pstack`、`mattpocock/skills` 的极简工程工作流。
 
 ## 目录结构
 
@@ -21,16 +21,6 @@ lightweight-agent-workflow/
     ├── principle-minimize-reader-load/SKILL.md         # 保留自 pstack（流程内按需读取 + 可手动调用）
     └── principle-redesign-from-first-principles/SKILL.md # 保留自 pstack（严格手动或经人工确认后触发）
 ```
-
-## 快速部署
-
-1. **项目根目录**：将 `AGENTS.md`、`GLOSSARY.md`、`docs/adr/` 和 `.tasks/0000-template.md` 复制到项目根目录；把 `AGENTS.md` 中的占位命令替换为真实命令，并在 `.gitignore` 中添加 `.tasks/*` 与 `!.tasks/0000-template.md`（避免临时任务状态误提交）。
-2. **技能目录**：将 `skills/` 下的 6 个目录复制到你所用工具的技能目录（全局或项目级均可）：
-   - Codex / 通用标准：`.agents/skills/` 或 `~/.codex/skills/`
-   - Pi：`~/.pi/agent/skills/` 或项目 `.pi/skills/`
-   - Claude Code：`.claude/skills/` 或 `~/.claude/skills/`
-   - Cursor：`.cursor/skills/`
-3. **跨工具说明**：全部 6 个技能均设置 `disable-model-invocation: true`，平时零上下文消耗。流程内引用 `principle-*` 时采用直接读取文件（Read）而非嵌套调用斜杠命令，确保在 T3 Code、Codex、Pi、Claude Code 与 Cursor 上行为一致。
 
 ## 任务分级与按需启用
 
