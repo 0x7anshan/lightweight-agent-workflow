@@ -6,8 +6,8 @@
 
 ```text
 lightweight-agent-workflow/
-├── AGENTS.md                                           # 常驻根规则（仅验证命令 + 通用委派契约，不含业务知识）
-├── GLOSSARY.md                                         # 领域词典（按需读取，在 /align 中顺手维护）
+├── AGENTS.md                                           # 常驻根规则（流程入口 + 委派契约 + 双语同步）
+├── GLOSSARY.md                                         # 领域词典（按需读取，在 /align 中按需维护）
 ├── .tasks/
 │   └── 0000-template.md                                # 复杂/跨会话/多代理临时任务状态模板（用完即删）
 ├── docs/
@@ -19,7 +19,10 @@ lightweight-agent-workflow/
     ├── orchestrate/SKILL.md                            # 按需协调：仅在 2+ 子代理并行或跨切片依赖时手动启用
     ├── wrap-up/SKILL.md                                # 阶段三：清理 diff、改码重验、二犯下沉、清理临时任务
     ├── principle-minimize-reader-load/SKILL.md         # 保留自 pstack（流程内按需读取 + 可手动调用）
-    └── principle-redesign-from-first-principles/SKILL.md # 保留自 pstack（严格手动或经人工确认后触发）
+    ├── principle-redesign-from-first-principles/SKILL.md # 保留自 pstack（严格手动或经人工确认后触发）
+    ├── how/SKILL.md                                    # 来自 pstack：讲清子系统如何运作（架构、运行流程、归属）
+    ├── why/SKILL.md                                    # 来自 pstack：讲清设计取舍与原因（带引用）
+    └── teach/SKILL.md                                  # 来自 pstack：串起 how + why 讲成一段通俗解释
 ```
 
 ## 任务分级与按需启用

@@ -20,4 +20,4 @@ disable-model-invocation: true
 
 ## 3. 防漂移兜底检查
 - 仅当开发过程中被迫推翻了某篇既有 ADR 的前提或结论时，一并提议将旧 ADR 的 `Status` 改为 `Superseded by NNNN`（不改旧文），并新建一篇编号 ADR 记录新权衡；平时不触碰 `docs/adr/`。
-- 若本次触及 `AGENTS.md`，顺手标记其中已过时、与现状冲突或已被代码检查覆盖的旧条目并提议一并删除，保持 `AGENTS.md` 始终在 50 行以内。
+- 若本次触及 `AGENTS.md`，一并标记其中已过时、与现状冲突或已被代码检查覆盖的旧条目并提议一并删除，保持 `AGENTS.md` 始终在 50 行以内。
