@@ -1,13 +1,13 @@
-# Lightweight Agent Workflow (v2)
+# Lightweight Agent Workflow
 
-A minimal engineering workflow blending `pstack`, `mattpocock/skills`, and cross-agent delegation practices. Core design: **constrain outcomes, permissions, and evidence; progressively open up the implementation process** — zero long-term documentation drift, minimal context footprint, and support for cross-session and multi-subagent collaboration (works on Codex, Pi, T3 Code, Cursor, Claude Code).
+A minimal engineering workflow blending `pstack` and `mattpocock/skills`.
 
 ## Directory Layout
 
 ```text
 lightweight-agent-workflow/
-├── AGENTS.md                                           # Always-on root rules (verification commands + general delegation contract only, no business knowledge)
-├── GLOSSARY.md                                         # Domain glossary (read on demand, maintained during /align)
+├── AGENTS.md                                           # Always-on root rules (workflow entry + delegation contract + bilingual sync)
+├── GLOSSARY.md                                         # Domain glossary (read on demand, maintained as needed during /align)
 ├── .tasks/
 │   └── 0000-template.md                                # Temporary task-state template for complex/cross-session/multi-agent work (delete when done)
 ├── docs/
@@ -22,18 +22,8 @@ lightweight-agent-workflow/
     ├── principle-redesign-from-first-principles/SKILL.md # Retained from pstack (strictly manual or triggered after human confirmation)
     ├── how/SKILL.md                                    # From pstack: explain how a subsystem works (architecture, runtime flow, ownership)
     ├── why/SKILL.md                                    # From pstack: explain design rationale and trade-offs (cited)
-    └── teach/SKILL.md                                  # From pstack: run how + why and weave them into one plain explanation
+    └── teach/SKILL.md                                  # From pstack: weave how + why into one plain explanation
 ```
-
-## Quick Setup
-
-1. **Project root**: copy `AGENTS.md`, `GLOSSARY.md`, `docs/adr/`, and `.tasks/0000-template.md` into the project root; replace the placeholder commands in `AGENTS.md` with real commands, and add `.tasks/*` and `!.tasks/0000-template.md` to `.gitignore` (to avoid committing temporary task state by mistake).
-2. **Skills directory**: copy the 9 directories under `skills/` into your tool's skills directory (global or project level):
-   - Codex / common standard: `.agents/skills/` or `~/.codex/skills/`
-   - Pi: `~/.pi/agent/skills/` or project `.pi/skills/`
-   - Claude Code: `.claude/skills/` or `~/.claude/skills/`
-   - Cursor: `.cursor/skills/`
-3. **Cross-tool note**: all 9 skills set `disable-model-invocation: true`, so they cost zero context at rest. When the flow references `principle-*`, it reads the file directly (Read) rather than nesting a slash command, ensuring identical behavior on T3 Code, Codex, Pi, Claude Code, and Cursor.
 
 ## Task Grading and On-Demand Activation
 

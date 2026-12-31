@@ -11,8 +11,8 @@ This skill is only for multi-agent coordination of complex parallel tasks. The m
 - Split into independently verifiable vertical slices by "non-overlapping file scopes + clear dependency order" and fill them into section 4 of the task file.
 
 ## 2. Dispatch and Isolation Discipline
-- Dispatch each slice strictly according to the "General Delegation Contract" in `AGENTS.md`.
-- All **write-mode subagents** must be assigned an independent `git worktree`; never allow two write-mode subagents to modify the same workspace or the same set of files simultaneously.
+- Dispatch each slice strictly according to the Delegation Contract in `AGENTS.md`.
+- All **write-mode subagents** each get their own independent `git worktree` and a non-overlapping file set.
 - Slices with prerequisites must wait until upstream slices complete and pass independent verification before dispatching downstream ones.
 
 ## 3. Blocker Handling and Reassignment

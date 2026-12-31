@@ -13,6 +13,6 @@ Reader Load is the cognitive cost a human or the next-round Agent must pay to un
    - **Exception retained**: adapters facing external third-party services, I/O, or test-replacement boundaries should be kept even if there is only one implementation, as long as they carry a clear boundary-isolation responsibility.
 2. **Tighten state scopes as much as possible**
    - Default priority: return value > in-place mutation; local variable > instance field; instance field > module-level state; module-level state > global state.
-   - Values that can be derived from existing data in real time should not be stored as extra state to manually sync.
+   - Values that can be derived from existing data in real time are derived directly, not stored as extra state to manually sync.
 3. **Establish invariants once at boundaries**
    - Validation and invariants should be completed once at the system's entry boundary and guaranteed by types or structure, avoiding repeating the same defensive checks in every downstream consumer.
